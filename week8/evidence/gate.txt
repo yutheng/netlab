@@ -1,0 +1,13 @@
+=== Run 1: With credentials ===
+INVALID: tests/bad-vlan-4095.yaml
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlans/id) (line 26)
+libyang err : List instance is missing its key "id". (/wic2005-intent:intent/vlans) (line 29)
+libyang err : Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
+Exit code: 1
+
+=== Run 2: Without credentials ===
+INVALID: tests/bad-vlan-4095.yaml
+libyang err : Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlans/id) (line 26)
+libyang err : List instance is missing its key "id". (/wic2005-intent:intent/vlans) (line 29)
+libyang err : Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
+Exit code: 1

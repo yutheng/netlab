@@ -1,0 +1,10 @@
+ok    bad-acl-address.yaml                          Unsatisfied pattern - "10.115.99.0/24" does not conform to "10\.15\.([0-9]|[1-9][0-9]|1[0-
+ok    bad-acl-number.yaml                           Too few "acl" instances. (/wic2005-intent:intent/acl[description='students-no-staff-ftp'])
+ok    bad-no-deny.yaml                              At least one ACL entry must have action 'deny'. (/wic2005-intent:intent/acl[description='g
+ok    bad-no-permit.yaml                            At least one ACL entry must have action 'permit'. (/wic2005-intent:intent/acl[description=
+ok    bad-port-icmp.yaml                            Invalid non-string-encoded enumeration value "". (/wic2005-intent:intent/acl/protocol) (li
+ok    bad-vlan-4095.yaml                            Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlan
+ok    bad-vlan-name.yaml                            Unsatisfied pattern - "student@UM" does not conform to "[a-zA-Z0-9_-]+". (/wic2005-intent:
+ok    bad-vlan-number.yaml                          Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='99'])
+ok    good.yaml                                     
+All tests behaved as expected.

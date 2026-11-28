@@ -1,0 +1,5 @@
+=== Revision 2 (Compatible) ===
+COMPATIBLE
+
+=== Scratch (Breaking Change) ===
+scratch/wic2005-intent.yang:151: error: the mandatory node log is illegally added

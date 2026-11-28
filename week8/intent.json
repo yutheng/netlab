@@ -1,0 +1,71 @@
+{
+  "wic2005-intent:intent": {
+    "student_id_last4": "5015",
+    "vlans": [
+      {
+        "id": 10,
+        "name": "student"
+      },
+      {
+        "id": 20,
+        "name": "staff"
+      },
+      {
+        "id": 30,
+        "name": "lecturer"
+      },
+      {
+        "id": 40,
+        "name": "lan"
+      },
+      {
+        "id": 50,
+        "name": "guests"
+      },
+      {
+        "id": 99,
+        "name": "management"
+      }
+    ],
+    "acl": [
+      {
+        "action": "permit",
+        "src": "10.15.99.0/24",
+        "dst": "10.15.0.0/16",
+        "protocol": "tcp",
+        "port": 22,
+        "description": "management-ssh-all"
+      },
+      {
+        "action": "deny",
+        "src": "10.15.50.0/24",
+        "dst": "10.15.99.0/24",
+        "protocol": "any",
+        "description": "guests-no-management"
+      },
+      {
+        "action": "deny",
+        "src": "10.15.10.0/24",
+        "dst": "10.15.20.0/24",
+        "protocol": "tcp",
+        "port": 21,
+        "description": "students-no-staff-ftp"
+      },
+      {
+        "action": "permit",
+        "src": "10.15.30.0/24",
+        "dst": "10.15.40.0/24",
+        "protocol": "tcp",
+        "port": 443,
+        "description": "lecturer-https-lan"
+      },
+      {
+        "action": "deny",
+        "src": "10.15.50.0/24",
+        "dst": "10.15.20.0/24",
+        "protocol": "any",
+        "description": "guests-no-staff"
+      }
+    ]
+  }
+}

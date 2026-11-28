@@ -1,0 +1,106 @@
+module example-wifi {
+  yang-version 1.1;
+  namespace "urn:example:wifi";
+  prefix wf;
+
+  import example-vlans {
+    prefix vl;
+  }
+
+  organization
+    "Teras Hub";
+  description
+    "Wi-Fi network model carried over VLANs from example-vlans.";
+  
+  revision 2026-11-28 {
+    description
+      "Added optional max-clients limit.";
+  }
+  
+  revision 2026-11-27 {
+    description
+      "Initial revision.";
+  }
+
+  container wifi {
+    description
+      "Wi-Fi network configurations and state.";
+
+    list network {
+      key "ssid";
+      description
+        "List of Wi-Fi networks.";
+
+      must "security = 'open' or boolean(passphrase)" {
+        error-message "A secured network requires a passphrase.";
+      }
+
+      leaf ssid {
+        type string {
+          length "1..32";
+        }
+        description
+          "Service Set Identifier (1 to 32 characters).";
+      }
+
+      leaf vlan {
+        type leafref {
+          path "/vl:vlans/vl:vlan/vl:id";
+        }
+        mandatory true;
+        description
+          "VLAN ID carrying this Wi-Fi network.";
+      }
+
+      leaf security {
+        type enumeration {
+          enum open;
+          enum wpa2-personal;
+          enum wpa3-personal;
+        }
+        default "wpa3-personal";
+        description
+          "Wireless security mode.";
+      }
+
+      leaf passphrase {
+        type string {
+          length "12..63";
+        }
+        description
+          "Pre-shared key (12 to 63 characters).";
+      }
+
+      leaf-list bands {
+        type enumeration {
+          enum "2.4";
+          enum "5";
+          enum "6";
+        }
+        min-elements 1;
+        description
+          "Frequency bands in GHz.";
+      }
+
+      leaf hidden {
+        type boolean;
+        default "false";
+        description
+          "Whether SSID broadcasting is disabled.";
+      }
+
+      leaf clients {
+        type uint32;
+        config false;
+        description
+          "Number of currently connected clients.";
+      }
+      
+      leaf max-clients {
+      type uint16;
+      description
+        "Optional maximum number of concurrent clients.";
+      }
+    }
+  }
+}
