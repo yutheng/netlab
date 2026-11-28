@@ -43,3 +43,8 @@ A backward-incompatible schema change in G4—such as adding a new `mandatory tr
 
 A measured round-trip time (RTT) is operational state rather than configuration because it is measured dynamically by the live network at runtime rather than set by an administrator. In YANG, this is marked by adding the `config false;` statement to the leaf definition (for example, `leaf rtt-ms { type uint32; units "milliseconds"; config false; }`), and in an NMDA-compliant architecture (RFC 8342) you would read it from the `<operational>` datastore, which exposes live runtime telemetry and `config false` state alongside applied configuration.y
 
+## AI Assistance Declaration
+
+- **Tool Used:** Google Gemini
+- **Purpose & Scope:** Used for conceptual guidance on YANG data modeling constructs (`pyang`, `yanglint`, `must`/`when` XPath constraints, revision compatibility, and NMDA datastores), troubleshooting validation errors, and refining the clarity and structure of the `README.md` explanations.
+- **Verification:** All YANG schemas (`wic2005-intent.yang`), Python scripts (`validate.py`, `sync.py`), negative test cases, and evidence logs were independently implemented, executed, and verified against the lab Docker environment and test suite (`pyang` and `yanglint`).
